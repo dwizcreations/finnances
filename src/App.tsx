@@ -15,8 +15,8 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
 const DAILY_SYNC_MS = 1000 * 60 * 60 * 24
-const STORAGE_KEY = 'pocket-money-dashboard-v1'
-const PARENT_PIN = '20210907'
+const STORAGE_KEY = 'pocket-money-dashboard-demo-v1'
+const PARENT_PIN = '1234'
 
 const formatMoney = (value: number) => `£${value.toFixed(2)}`
 
@@ -70,7 +70,7 @@ const starterState: DashboardState = {
   ],
   pots: [
     { name: 'Main pot', current: 0, target: 50, color: 'bg-pink-500' },
-    { name: 'Squishmellow Cat fund', current: 3.5, target: 7, color: 'bg-sky-500' },
+    { name: 'Toy fund', current: 3.5, target: 7, color: 'bg-sky-500' },
     { name: 'Treasure chest', current: 0, target: 25, color: 'bg-emerald-500' },
   ],
   tasks: [
@@ -155,7 +155,7 @@ function App() {
       return
     }
 
-    setPinError('That pin is not quite right. Try DOB.')
+    setPinError('That PIN is not quite right. The demo PIN is 1234.')
   }
 
   const addJob = () => {
@@ -199,8 +199,9 @@ function App() {
       <div className="mx-auto max-w-7xl">
         <header className="mb-6 flex items-center justify-between gap-4 rounded-[28px] border border-white/70 bg-white/70 p-4 shadow-[0_20px_50px_rgba(15,23,42,0.08)] backdrop-blur-sm">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-pink-500">Pocket money</p>
-            <h1 className="mt-1 text-3xl font-black tracking-tight text-slate-900">Finn's Savings</h1>
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-pink-500">Pocket money demo</p>
+            <h1 className="mt-1 text-3xl font-black tracking-tight text-slate-900">Finnances</h1>
+            <p className="mt-1 text-sm text-slate-600">Example data stays in this browser. Do not enter private information.</p>
           </div>
 
           <div className="flex items-center gap-3">
@@ -231,8 +232,8 @@ function App() {
                 </div>
 
                 <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-pink-50">
-                  <span className="rounded-full bg-white/10 px-3 py-1.5">Daily sync: {nextSyncLabel}</span>
-                  <span className="rounded-full bg-white/10 px-3 py-1.5">Auto sync every day</span>
+                  <span className="rounded-full bg-white/10 px-3 py-1.5">Next local timestamp update: {nextSyncLabel}</span>
+                  <span className="rounded-full bg-white/10 px-3 py-1.5">No online sync</span>
                 </div>
 
                 <div className="mt-4 flex justify-end">
@@ -243,7 +244,7 @@ function App() {
                     onClick={refreshData}
                     disabled={isRefreshing}
                   >
-                    {isRefreshing ? 'Refreshing…' : 'Refresh data'}
+                    {isRefreshing ? 'Reloading…' : 'Reload local data'}
                   </Button>
                 </div>
               </CardContent>
@@ -352,6 +353,7 @@ function App() {
               <CardTitle className="flex items-center gap-2 text-slate-900"><Lock className="h-5 w-5 text-slate-500" /> Parent mode</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
+              <p className="text-sm text-slate-600">Demo PIN: 1234. This PIN is public and does not protect your data.</p>
               {!isParentMode ? (
                 <>
                   <input

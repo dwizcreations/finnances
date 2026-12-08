@@ -1,32 +1,24 @@
-# React + TypeScript + Vite
+# Finnances
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A public pocket-money dashboard demo with example jobs, spending, savings goals, and parent-mode controls.
 
-Currently, two official plugins are available:
+The demo PIN is **1234**. It is public and provides no security. Data is saved only in the current browser and is not synced or backed up. Do not enter private information. The demo uses a separate storage key from the original app, so it does not migrate or overwrite existing data.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Local development
 
-## React Compiler
+Use a supported Node.js version compatible with the lockfile. On Windows, use `npm.cmd` if PowerShell blocks `npm.ps1`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```powershell
+npm.cmd ci
+npm.cmd run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+To check the production build and lint:
+
+```powershell
+npm.cmd run build
+npm.cmd run lint
+npm.cmd run preview
+```
+
+The `dist` directory contains the static site. See the deployment guide in the separate `dwiz-web-home` project for the planned subdomain hosting.
